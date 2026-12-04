@@ -1,0 +1,14 @@
+
+{
+  "name": "Java Swing ExpenseTracker",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "ExpenseTracker Live Demo",
+      "onAutoForward": "notify"
+    }
+  }
+}
