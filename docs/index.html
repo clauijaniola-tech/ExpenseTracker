@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExpenseTracker Live Demo</title>
+
+    <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+        }
+
+        header {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 16px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        #status {
+            padding: 12px;
+            text-align: center;
+            color: #374151;
+        }
+
+        #container {
+            width: 100%;
+            height: calc(100vh - 75px);
+            min-height: 550px;
+            overflow: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>ExpenseTracker - Live Demo</h2>
+    </header>
+
+    <div id="status">Loading Java runtime...</div>
+
+    <div id="container"></div>
+
+    <script type="module">
+
+        const status = document.getElementById("status");
+        const container = document.getElementById("container");
+
+        async function startExpenseTracker() {
+
+            try {
+
+                status.textContent = "Initializing CheerpJ...";
+
+                await cheerpjInit({
+                    version: 21
+                });
+
+                status.textContent = "Starting ExpenseTracker...";
+
+                cheerpjCreateDisplay(
+                    -1,
+                    -1,
+                    container
+                );
+
+                await cheerpjRunJar("/app/ExpenseTracker.jar");
+
+                status.textContent = "ExpenseTracker has closed.";
+
+            } catch (error) {
+
+                console.error(error);
+
+                status.textContent =
+                    "Error: " + error.message;
+
+            }
+
+        }
+
+        startExpenseTracker();
+
+    </script>
+
+</body>
+</html>
